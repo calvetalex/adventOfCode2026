@@ -1,6 +1,6 @@
 /**
  * Goal is to count the occurrences of each integer in the input file
- * Then find the product given by the top3 of those counts
+ * Then find the product given by the top3 of those counts and by the last 3 elements
  */
 
 const fs = require("node:fs");
@@ -35,9 +35,17 @@ try {
 		.slice(0, 3)
 		.map(([element]) => element);
 
+	const last = [...elementCounts.entries()]
+		.sort(([, countA], [, countB]) => countA - countB)
+		.slice(0, 3)
+		.map(([element]) => element);
+
 	console.log(`Top 3 elements: ${top.join(", ")}`);
+	console.log(`Last 3 elements: ${last.join(", ")}`)
 	const product = top.reduce((acc, element) => acc * element, 1);
-	console.log(`Result: ${product}`);
+	const productLast = last.reduce((acc, element) => acc * element, 1);
+	console.log(`Result Top: ${product}`);
+	console.log(`Result Last: ${productLast}`);
 } catch (error) {
 	console.error(`Unable to read or parse "${inputPath}": ${error.message}`);
 	process.exit(1);
